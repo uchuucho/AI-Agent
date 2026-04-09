@@ -1,5 +1,7 @@
 import os
 
+from google.genai import types
+
 from config import MAX_CHARS
 
 
@@ -27,3 +29,19 @@ def get_file_content(working_directory, file_path):
         return f"Error: {str(e)}"
     except Exception as e:
         return f"Error: An unexpected error occured {str(e)}"
+
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Reads the text content of a specific file. Use this to examine or analyze code and data.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Relative path to the file to be read.",
+            ),
+        },
+        required=["file_path"],
+    ),
+)

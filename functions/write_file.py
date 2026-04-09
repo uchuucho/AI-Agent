@@ -1,5 +1,7 @@
 import os
 
+from google.genai import types
+
 
 def write_file(working_directory, file_path, content):
     try:
@@ -27,3 +29,23 @@ def write_file(working_directory, file_path, content):
         return f"Error: {str(e)}"
     except Exception as e:
         return f"Error: An unexpected error occured {str(e)}"
+
+
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="Creates or overwrites a file with the provided content. Automatically creates parent directories if they are missing.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The relative path where the file should be saved (e.g., 'scripts/utils.py').",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="The full text content to write into the file.",
+            ),
+        },
+        required=["file_path", "content"],
+    ),
+)
