@@ -51,7 +51,7 @@ def run_python_file(working_directory, file_path, args=None):
 
 schema_run_python_file = types.FunctionDeclaration(
     name="run_python_file",
-    description="Executes a Python file and returns its output. Call this immediately if a filename is provided in the prompt.",
+    description="Executes a Python file and returns its output.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
